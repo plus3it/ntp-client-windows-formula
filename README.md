@@ -1,5 +1,4 @@
 [![license](https://img.shields.io/github/license/plus3it/ntp-client-windows-formula.svg)](./LICENSE)
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/github/plus3it/ntp-client-windows-formula?branch=master&svg=true)](https://ci.appveyor.com/project/plus3it/ntp-client-windows-formula)
 
 # ntp-client-windows-formula
 Salt formula to configure the Windows Time Service to sync with one or more
@@ -15,8 +14,7 @@ NTP servers.
 
 Configure the registry entries required for a Windows system to sync time from
 one or more NTP servers. Microsoft describes the relevant registry entries in
-a [Technet article]
-(https://technet.microsoft.com/en-us/library/Cc773263(v=WS.10).aspx).
+a [Technet article](https://technet.microsoft.com/en-us/library/Cc773263(v=WS.10).aspx).
 
 
 ## Configuration
@@ -30,7 +28,7 @@ specified below.
 
 This setting controls how frequently the Windows Time Service polls the NTP
 server. This setting is only used if the `flag` for the corresponding NTP
-server is `'0x1'`. See [ntpservers](#ntp-client-windows:ntpservers) for more
+server is `'0x1'`. See [ntpservers](#ntp-client-windowsntpservers) for more
 on the `flag` parameter.
 
 >*Default*: `'3600'`
@@ -52,9 +50,8 @@ NTP server, and each value is the `flag` to use with that NTP server. The
 - '0x1' : SpecialInterval - Use the SpecialPollInterval setting to determine
 how frequently to sync
 - '0x2' : UseAsFallBackOnly - Only sync with this server if all other servers fail
-- '0x4' : SymmetricActive - A link describing this NTP mode is [here]
-(http://www.bytefusion.com/products/ntm/pts/3_3modesofoperation.htm)
-- '0x8' : Client - Receive time from this peer, but to do serve time to it
+- '0x4' : SymmetricActive - A link describing this NTP mode is [here](http://www.bytefusion.com/products/ntm/pts/3_3modesofoperation.htm)
+- '0x8' : Client - Receive time from this peer, but do not serve time to it
 
 As these are hex values, they may be bitwise OR'd to combine possible
 configurations. Only '0x8' and '0x4' are mutually exclusive. i.e. '0x9' means
