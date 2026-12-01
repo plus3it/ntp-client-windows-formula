@@ -18,7 +18,3 @@ These rules always apply, even without the shared instructions:
 ### Purpose
 
 Salt formula that configures the Windows Time Service to sync with one or more NTP servers. The single state, `ntp-client-windows`, sets the `SpecialPollInterval`, `NtpServer`, and `Type` registry values and runs the `W32Time` service. When a registry value changes, the state runs `w32tm /config /update`. It supports Windows only. CI tests it on `windows-2019` and `windows-2022`.
-
-### Formula-specific files
-
-- `tests/pillar/test-empty/` holds only a `.gitkeep`. `test.yml` does not use it. `tests/pillar/test-main/` is the only test pillar that has data and the only one `test.yml` uses.
